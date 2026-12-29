@@ -1,112 +1,309 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Create polished social media captions in seconds." />
-    <title>Caption Generator</title>
-    <style>
-      :root {
-        color-scheme: dark;
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        background: #08090d;
-        color: #f7f7fb;
-      }
-      * { box-sizing: border-box; }
-      body {
-        min-height: 100vh;
-        margin: 0;
-        display: grid;
-        place-items: center;
-        background:
-          radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.24), transparent 28rem),
-          radial-gradient(circle at 85% 85%, rgba(236, 72, 153, 0.16), transparent 26rem),
-          #08090d;
-      }
-      main {
-        width: min(680px, calc(100% - 32px));
-        padding: 48px;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 24px;
-        background: rgba(18, 18, 25, 0.88);
-        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
-        backdrop-filter: blur(16px);
-      }
-      h1 { margin: 0 0 8px; font-size: clamp(32px, 7vw, 52px); letter-spacing: -0.04em; }
-      .subtitle { margin: 0 0 28px; color: #aaaab7; }
-      label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 700; }
-      textarea, select {
-        width: 100%;
-        border: 1px solid #30313c;
-        border-radius: 12px;
-        background: #111219;
-        color: #fff;
-        outline: none;
-      }
-      textarea { min-height: 118px; resize: vertical; padding: 14px; }
-      select { margin-bottom: 18px; padding: 12px; }
-      textarea:focus, select:focus { border-color: #a78bfa; box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.12); }
-      button {
-        width: 100%;
-        border: 0;
-        border-radius: 12px;
-        padding: 14px 18px;
-        background: linear-gradient(135deg, #8b5cf6, #ec4899);
-        color: white;
-        font-weight: 800;
-        cursor: pointer;
-      }
-      button:active { transform: translateY(1px); }
-      #result {
-        min-height: 92px;
-        margin-top: 18px;
-        padding: 16px;
-        border: 1px solid #30313c;
-        border-radius: 12px;
-        background: #0d0e14;
-        color: #dedee7;
-        white-space: pre-wrap;
-        line-height: 1.55;
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1>Caption Generator</h1>
-      <p class="subtitle">Turn a simple idea into a caption that is ready to post.</p>
-      <label for="topic">What is your post about?</label>
-      <textarea id="topic" placeholder="Example: a sunset photo from my vacation"></textarea>
-      <label for="tone">Tone</label>
-      <select id="tone">
-        <option>Casual</option>
-        <option>Professional</option>
-        <option>Funny</option>
-        <option>Inspiring</option>
-      </select>
-      <button id="generate" type="button">Generate caption</button>
-      <div id="result" aria-live="polite"></div>
-    </main>
-    <script>
-      const topic = document.querySelector("#topic");
-      const tone = document.querySelector("#tone");
-      const result = document.querySelector("#result");
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prashxvisual Portfolio</title>
+<meta name="claude:search" content="A one-page video editor portfolio with a dark red cinematic look: giant name hero, floating skill tiles with a light ribbon, a year timeline, a 3D spinning work carousel and a contact panel. Works on phones and desktop.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bodoni-moda@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/index.css">
+<style>
+:root{--red:#e50920;--blood:#4a0209;--gold:#e8a44c;--ink:#000;--paper:#f7ece6;
+--display:Anton,"Oswald",Impact,"Arial Narrow",sans-serif;--serif:"Bodoni Moda",Didot,Georgia,serif;--body:Inter,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:#000}
+body{background:#000;color:var(--paper);font-family:var(--body);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 4vw 12px;background:linear-gradient(#000e,#0000)}
+.logo{font:20px var(--display);letter-spacing:.04em}
+nav ul{display:flex;gap:clamp(12px,3vw,34px);list-style:none;font:13px var(--display);letter-spacing:.14em;text-transform:uppercase}
+nav a.on{color:var(--red)}
+@media(max-width:520px){.logo{font-size:16px}nav ul{font-size:11px;gap:11px;letter-spacing:.08em}}
+.scene{position:relative;height:var(--len)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
+.lay{position:absolute;inset:0;will-change:transform,opacity}
+.veil{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:9}
 
-      document.querySelector("#generate").addEventListener("click", () => {
-        const idea = topic.value.trim();
-        if (!idea) {
-          result.textContent = "Add a topic first.";
-          topic.focus();
-          return;
-        }
+/* hero */
+#hName{z-index:1}#hMan{z-index:2;display:flex;justify-content:center;align-items:flex-end;transform-origin:50% 30%}#hBits{z-index:3}
+.welcome{position:absolute;top:17svh;width:100%;text-align:center;font:clamp(13px,1.8vw,22px) var(--display);letter-spacing:.22em;text-transform:uppercase;animation:fade 1s 1.6s both}
+.welcome::before,.welcome::after{content:"•••";margin:0 .8em}
+h1{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:400 30vw/1 var(--display);white-space:nowrap;background:linear-gradient(#ff0d26 35%,#7a0310 90%,#1a0003);-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1.2s .8s cubic-bezier(.2,.8,.2,1) both}
+.hero-man{height:76svh;animation:walk 1.6s cubic-bezier(.2,.7,.3,1) both;filter:drop-shadow(0 0 30px #000)}
+.tag{position:absolute;background:#fff;color:#000;font:12px var(--display);letter-spacing:.12em;padding:4px 9px;text-transform:uppercase;animation:fade .6s 2s both}
+.tag.l{left:5vw;bottom:20svh}.tag.r{right:5vw;top:30svh}
+.ticks{position:absolute;top:42%;display:grid;gap:18px;font-size:9px;opacity:.8}
+.ticks.l{left:2vw}.ticks.r{right:2vw;transform:translateY(-50%) scaleX(-1)}
+@keyframes walk{from{transform:scale(.45) translateY(-12%);opacity:0}30%{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(-30%) scale(1.15)}}
+@keyframes fade{from{opacity:0}}
 
-        const templates = {
-          Casual: `${idea} — and honestly, it doesn't get much better than this. ✨\n\n#Moment #GoodVibes`,
-          Professional: `${idea}\n\nA moment worth sharing and a reminder to keep moving forward.\n\n#Growth #Inspiration`,
-          Funny: `${idea}.\n\nWell, that happened. 10/10, would do it again. 😄\n\n#LifeLately #NoRegrets`,
-          Inspiring: `${idea}\n\nSmall moments. Big meaning. Keep showing up and enjoy the journey. 🌟\n\n#Create #Grow #Inspire`
-        };
-        result.textContent = templates[tone.value];
-      });
-    </script>
-  </body>
+/* universe */
+.hero-man img{height:100%;width:auto;display:block}
+.hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;z-index:4;animation:bob 1.4s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-7px)}}
+#skills .pin{background:radial-gradient(ellipse at 50% 75%,#3a0309,#0c0001 55%,#000 80%)}
+#skills .pin::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:repeating-linear-gradient(90deg,#ff142818 0 1px,#0000 1px 7vw);transform:perspective(300px) rotateX(55deg);transform-origin:bottom;z-index:-1}
+h2{font:400 clamp(30px,5.5vw,68px)/1.05 var(--serif);text-transform:uppercase;letter-spacing:.08em;text-align:center;padding:12svh 16px 0;position:relative;z-index:3}
+.sub{text-align:center;font-size:14px;opacity:.7;margin-top:12px;padding:0 20px;position:relative;z-index:3}
+#ribbon{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.back-man{position:absolute;left:50%;bottom:0;height:62svh;transform:translateX(-50%);z-index:1}.back-man img{height:100%;display:block}
+.tile{position:absolute;left:var(--x);top:var(--y);width:clamp(68px,9vw,128px);aspect-ratio:1;z-index:1;will-change:transform}
+.tile div{width:100%;height:100%;border-radius:14px;border:1px solid #ffffff2e;background:linear-gradient(145deg,#ffffff1f,#ffffff05 45%,#60040e55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:600 clamp(10px,1vw,13px) var(--body);box-shadow:0 18px 40px #000c;animation:float 6s ease-in-out var(--d) infinite alternate}
+.tile svg{width:42%;height:42%;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 7px var(--c))}
+@keyframes float{from{transform:translateY(-9px) rotate(var(--r))}to{transform:translateY(11px) rotate(calc(var(--r) * -.4))}}
+@media(max-width:700px){.tile{left:var(--mx);top:var(--my);width:23vw;max-width:100px}.back-man{height:46svh}}
+
+/* story */
+#story .pin{background:radial-gradient(ellipse at 50% 70%,#3b1c07,#100601 50%,#000 78%)}
+.arc{display:block;width:min(1100px,100%);margin:3svh auto 0;overflow:visible}
+.arc path{fill:none;stroke:var(--gold);stroke-width:2;filter:drop-shadow(0 0 8px var(--gold))}
+.years{display:flex;justify-content:center;gap:clamp(6px,3vw,40px);position:relative;z-index:3;margin-top:-40px}
+.years button{background:none;border:0;color:#c89a6c;font:clamp(15px,2.2vw,26px) var(--display);cursor:pointer;padding:8px;transition:.3s}
+.years button[aria-pressed=true]{color:#fff;transform:scale(1.35);text-shadow:0 0 16px #ff5a1f}
+.deck{position:relative;height:150px;margin-top:22px;perspective:900px;z-index:3}
+.card{position:absolute;top:0;left:50%;width:min(340px,76vw);margin-left:calc(min(340px,76vw) / -2);padding:22px;border:1px solid #e8a44c66;background:#1b0d05e0;border-radius:6px;text-align:center;will-change:transform,opacity}
+.card h3{font:400 24px var(--serif);margin-bottom:8px}.card p{font-size:14px;line-height:1.6;opacity:.85}
+.stage{position:absolute;left:50%;bottom:-40px;transform:translateX(-50%);width:min(760px,130vw);height:240px;z-index:1}
+.stage i{position:absolute;inset:0;margin:auto;border:2px solid var(--ring,var(--gold));border-radius:50%;box-shadow:0 0 22px var(--ring,var(--gold)),inset 0 0 22px var(--ring,var(--gold));opacity:.45}
+.stage i:nth-child(1){width:40%;height:40%}.stage i:nth-child(2){width:68%;height:68%;opacity:.3}.stage i:nth-child(3){width:96%;height:96%;opacity:.18}
+.stage img{position:absolute;left:50%;bottom:42%;height:130%;transform:translateX(-50%)}
+@media(max-height:760px){.stage{height:170px}#story h2,#work h2{padding-top:10svh}.deck{margin-top:14px}}
+
+/* work */
+#work .pin{background:radial-gradient(ellipse at 50% 80%,#26030a,#000 65%);--ring:#e50920}
+.viewport{position:relative;height:340px;margin-top:4svh;perspective:1100px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;z-index:3}
+.viewport:active{cursor:grabbing}
+.ring{position:absolute;left:50%;top:50%;transform-style:preserve-3d;--w:240px}
+.pj{position:absolute;width:var(--w);height:150px;left:calc(var(--w) / -2);top:-75px;border-radius:8px;border:1px solid #ffffff40;overflow:hidden;background:#0d0204;box-shadow:0 0 30px #e5092033;display:flex;align-items:flex-end;padding:14px;font:400 24px/1.05 var(--serif);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pj svg,.pj img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;z-index:-1}
+.pj{z-index:0}
+@media(max-width:600px){.ring{--w:170px}.pj{height:120px;top:-60px;font-size:18px}.viewport{height:280px}}
+.spin{display:flex;justify-content:center;gap:12px;position:relative;z-index:3}
+.btn{display:inline-block;border:1px solid #ffffff66;background:#ffffff10;backdrop-filter:blur(8px);color:#fff;font:15px var(--display);letter-spacing:.1em;text-transform:uppercase;padding:12px 22px;border-radius:4px;cursor:pointer}
+.btn:hover{background:var(--red);border-color:var(--red)}
+
+/* finale */
+@media(max-aspect-ratio:3/4){h1{top:44%;transform:translateY(-50%) scaleY(2.3)}.hero-man{height:56svh}@keyframes rise{from{opacity:0;transform:translateY(-70%) scaleY(2.6)}}.tag.l{bottom:14svh}.tag.r{top:27svh}}
+.stage{bottom:20px}#work .stage{height:170px;bottom:0;z-index:2}#work .stage img{height:120%;bottom:38%}
+#contact .pin{background:#f3dccb}
+.wipe{position:absolute;inset:0;background:linear-gradient(118deg,#e50920 55%,#62030c)}
+.car{position:absolute;left:0;bottom:0;height:100%;width:auto;-webkit-mask:linear-gradient(90deg,#000 82%,#0000);mask:linear-gradient(90deg,#000 82%,#0000)}
+.say{position:absolute;right:6vw;bottom:16svh;width:min(560px,52vw);color:#fff;text-shadow:0 2px 20px #0007}
+#contact h2{font-family:var(--display);text-align:right;padding:0;font-size:clamp(40px,8vw,120px);line-height:1;letter-spacing:.01em}
+#contact p{text-align:right;margin:16px 0 22px;line-height:1.6}
+.links{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.links .btn{background:#000;border-color:#000}
+@media(max-aspect-ratio:1/1){.car{width:100%;height:64%;top:0;bottom:auto;object-fit:cover;object-position:50% 45%;-webkit-mask:linear-gradient(#000 80%,#0000);mask:linear-gradient(#000 80%,#0000)}
+.say{left:18px;right:18px;width:auto;bottom:4svh}#contact h2,#contact p{text-align:center}#contact p{margin:10px 0 14px;font-size:14px}.links{justify-content:center}.links .btn{padding:10px 16px}}
+@media(prefers-reduced-motion:reduce){.scene{height:auto}.pin{position:relative}.hint,.veil{display:none}*{animation:none!important;scroll-behavior:auto!important}}
+.ask{display:block;margin:0 0 12px auto;background:#fff;color:#000;border-color:#fff}
+@media(max-aspect-ratio:1/1){.ask{margin:0 auto 12px}}
+dialog{margin:auto;width:min(440px,92vw);max-height:92svh;overflow:auto;padding:22px;background:#120306;color:var(--paper);border:1px solid #ffffff40;border-radius:12px}
+dialog::backdrop{background:#000c}
+dialog h3{font:400 26px var(--serif);margin-bottom:14px}
+dialog label{display:block;font-size:13px;margin-bottom:12px}
+dialog input,dialog textarea{display:block;width:100%;margin-top:5px;padding:10px;font:16px var(--body);color:#fff;background:#ffffff10;border:1px solid #ffffff40;border-radius:6px}
+#go{background:var(--red);border-color:var(--red);width:100%}
+#shut{margin-top:12px;width:100%}
+#after{font-size:14px;line-height:1.6;word-break:break-word}#after .btn{margin:10px 8px 0 0}
+[hidden]{display:none!important}
+.links .btn[href^="mailto:"]{text-transform:none;font-family:var(--body);font-size:13px}
+.pj{width:var(--w);height:300px;top:-150px;font-size:18px;text-shadow:0 2px 8px #000}
+.pj img{opacity:.95}.pj::after{content:"▶";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#000a;border:1px solid #fff8;display:grid;place-items:center;font:16px var(--body)}
+.ring{--w:170px}.viewport{height:330px}
+@media(max-width:600px){.ring{--w:140px}.pj{height:248px;top:-124px;font-size:15px;padding:10px}.viewport{height:280px}}
+#player{width:auto;padding:10px;text-align:center}#reel{display:block;height:min(76svh,760px);max-width:86vw;margin:0 auto 10px;background:#000}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><a class="logo" href="#home"></a><ul><li><a href="#home">Home</a></li><li><a href="#skills">Skills</a></li><li><a href="#story">Story</a></li><li><a href="#work">Work</a></li><li><a href="#contact">Hire</a></li></ul></nav>
+
+<main>
+<section id="home" class="scene" style="--len:230vh"><div class="pin">
+  <div class="lay" id="hName"><h1></h1></div>
+  <div class="lay" id="hMan"><div class="hero-man"><img src="img/front.webp" alt="Prashxvisual, full body in a black suit"></div></div>
+  <div class="lay" id="hBits"><p class="welcome">Welcome to my world</p><span class="tag l"></span><span class="tag r">Video editor, 3 years</span>
+  <div class="ticks l" aria-hidden="true">▶<br>▶<br>▶<br>▶</div><div class="ticks r" aria-hidden="true">▶<br>▶<br>▶<br>▶</div></div>
+  <p class="hint" id="hint">Scroll</p><div class="veil"></div>
+</div></section>
+
+<section id="skills" class="scene" style="--len:320vh"><div class="pin">
+  <h2>The edit<br>universe</h2><p class="sub">Every tool a scroll-stopping video needs.</p>
+  <canvas id="ribbon" aria-hidden="true"></canvas>
+  <div class="back-man" id="sMan"><img src="img/back.webp" alt=""></div>
+  <div id="tiles"></div><div class="veil"></div>
+</div></section>
+
+<section id="story" class="scene" style="--len:420vh"><div class="pin">
+  <h2>My story</h2><p class="sub">Keep scrolling, or tap a year.</p>
+  <svg class="arc" viewBox="0 0 1000 110" aria-hidden="true"><path id="arc" pathLength="1" stroke-dasharray="1" d="M20 20Q500 150 980 20"/></svg>
+  <div class="years" id="years"></div>
+  <div class="deck" id="deck"></div>
+  <div class="stage" id="tStage"><i></i><i></i><i></i><img src="img/back.webp" alt=""></div><div class="veil"></div>
+</div></section>
+
+<section id="work" class="scene" style="--len:340vh"><div class="pin">
+  <h2>My work</h2><p class="sub">Scroll or swipe to spin. Tap a reel to play it.</p>
+  <div class="viewport" id="vp"><div class="ring" id="ring"></div></div>
+  <div class="spin"><button class="btn" id="prev">Previous</button><button class="btn" id="next">Next</button></div>
+  <div class="stage" id="wStage"><i></i><i></i><i></i><img src="img/back.webp" alt=""></div><div class="veil"></div>
+</div></section>
+
+<section id="contact" class="scene" style="--len:220vh"><div class="pin">
+  <div class="wipe" id="wipe"></div>
+  <img class="car" id="car" src="img/car.webp" alt="Prashxvisual leaning on a red sports car">
+  <div class="say" id="say"><h2>Let’s cut<br>your story</h2><p>Reels, captions and motion that keep people watching. Send me your raw footage.</p><button class="btn ask" id="ask" type="button">Send enquiry</button><p class="links" id="links"></p></div>
+</div></section>
+</main>
+<dialog id="player" aria-label="Reel player"><video id="reel" controls playsinline></video><button class="btn" id="stop" type="button">Close</button></dialog>
+<dialog id="box" aria-labelledby="boxT">
+ <form id="enq">
+  <h3 id="boxT">Send an enquiry</h3>
+  <label>Your name<input name="name" required autocomplete="name"></label>
+  <label>Your email or phone<input name="contact" required></label>
+  <label>What do you need edited?<textarea name="message" rows="4" required></textarea></label>
+  <input name="_honey" tabindex="-1" autocomplete="off" hidden>
+  <button class="btn" id="go">Send enquiry</button>
+ </form>
+ <div id="after" role="status"></div>
+ <button class="btn" id="shut" type="button">Close</button>
+</dialog>
+
+<script>
+/* ====== APNI DETAILS YAHAN BADLEIN ====== */
+const ME={
+ name:"PRASHX", brand:"PRASHXVISUAL",
+ instagram:"prashx.visuals", whatsapp:"", email:"prashant143sahani9450@gmail.com",   // e.g. "username", "91XXXXXXXXXX", "you@mail.com"
+ story:[["2023","The first cut","Started editing and learned the basics: cuts, timing and sound."],
+        ["2024","Reels and captions","Focused on short videos with clear captions that hold attention."],
+        ["2025","Motion and effects","Added motion graphics, VFX and glass-style animation to my edits."],
+        ["2026","Prashxvisual","3 years of editing, now offered to creators and brands as Prashxvisual."]],
+ work:[ // [title, video file, thumbnail]
+  ["AI avatar reel","vid/r1.mp4","img/t1.webp"],["Car delivery reel","vid/r2.mp4","img/t2.webp"],
+  ["Raw vs edit","vid/r3.mp4","img/t3.webp"],["Hook and captions","vid/r4.mp4","img/t4.webp"]]
+};
+ME.work=[...ME.work,...ME.work]; /* two rounds fill the 3D ring */
+const SKILLS=[ /* name, colour, icon, desktop x,y, phone x,y */
+ ["Cuts","#ff4d5e","M6 6a3 3 0 1 0 .1 0M6 18a3 3 0 1 0 .1 0M8.5 8.5 20 18M8.5 15.5 20 6",6,22,3,30],
+ ["Reels","#ff7ab8","M7 3h10v18H7zM10 9l5 3-5 3z",20,39,27,35],
+ ["Captions","#ffd166","M3 5h18v14H3zM7 14h4M13 14h4M7 10h10",9,62,3,47],
+ ["Colour","#4cd9c0","M12 3s7 8 7 12a7 7 0 0 1-14 0c0-4 7-12 7-12z",25,73,4,66],
+ ["Sound","#6ab8ff","M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4",72,71,73,66],
+ ["Motion","#b79bff","M4 18C8 4 16 20 20 6M16 6h4v4",85,57,74,48],
+ ["VFX","#fff","M12 3l2 6 6 3-6 3-2 6-2-6-6-3 6-3z",70,35,50,37],
+ ["Glass FX","#8fe3ff","M5 7l9-3 5 13-9 3zM9 9l4-1",84,19,74,29]];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=s=>document.querySelector(s), el=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
+$('.logo').textContent=ME.brand; $('h1').textContent=ME.name; $('.tag.l').textContent=ME.brand;
+function fitName(){const h=$('h1');h.style.fontSize='100px';const r=document.createRange();r.selectNodeContents(h);h.style.fontSize=Math.min(100*innerWidth*.92/r.getBoundingClientRect().width,innerHeight*.55)+'px'}
+addEventListener('resize',fitName);document.fonts.ready.then(fitName);fitName();
+
+SKILLS.forEach(([n,c,d,x,y,mx,my],i)=>{const t=el('div','tile');t.style.cssText=`--c:${c};--x:${x}%;--y:${y}%;--mx:${mx}%;--my:${my}%;--r:${i%2?6:-7}deg;--d:-${i*.8}s`;t.innerHTML=`<div><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${n}</div>`;t.firstChild.style.animationDelay=`-${i*.8}s`;$('#tiles').append(t)});
+
+const goP=(id,p)=>{const s=document.getElementById(id);scrollTo({top:s.offsetTop+Math.max(0,s.offsetHeight-innerHeight)*p,behavior:still?'auto':'smooth'})};
+let chosen=0;
+ME.story.forEach((v,i)=>{const b=el('button');b.textContent=v[0];b.onclick=()=>{chosen=i;still?deck(i):goP('story',i/(ME.story.length-1)*.85+.02)};$('#years').append(b);
+ const c=el('article','card'),h=el('h3'),p=el('p');h.textContent=v[1];p.textContent=v[2];c.append(h,p);$('#deck').append(c)});
+function deck(f){const near=Math.round(f);document.querySelectorAll('#years button').forEach((b,j)=>b.setAttribute('aria-pressed',near===j));
+ document.querySelectorAll('.card').forEach((c,j)=>{const d=j-f,a=Math.abs(d);c.style.transform=`translateX(${d*105}%) rotateY(${-d*28}deg) scale(${1-Math.min(a,2)*.14})`;c.style.opacity=Math.max(0,1-a*.65);c.style.zIndex=9-Math.round(a)})}
+
+/* 3D project ring */
+const ring=$('#ring'),N=ME.work.length,step=360/N;let spinS=0,angle=0,drag=null,moved=0,idle=0;
+const cards=ME.work.map(([title,link,thumb],i)=>{const a=el('a','pj');a.textContent=title;a.href=link||'#contact';if(link){a.target='_blank';a.rel='noopener'}a.draggable=false;
+ if(thumb){const im=new Image();im.src=thumb;im.alt='';a.prepend(im)}else{const h=[350,15,215,275,190][i%5];a.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 240 150" preserveAspectRatio="none" aria-hidden="true"><rect width="240" height="150" fill="hsl(${h} 70% 12%)"/><g stroke="hsl(${h} 90% 60%)" fill="none">${[0,1,2,3,4,5].map(k=>`<path d="M0 ${20+k*13}C${60+i*7} ${k*30} 150 ${130-k*20} 240 ${30+k*9}" opacity="${.15+k*.12}"/>`).join('')}</g></svg>`)}
+ ring.append(a);return a});
+function paint(){const w=cards[0].offsetWidth||240,R=Math.round(w/2/Math.tan(Math.PI/N))+24;
+ /* camera sits inside the ring, so cards form a curved wall */
+ cards.forEach((c,i)=>{const d=((i*step+angle+spinS)%360+540)%360-180;c.style.transform=`translateZ(${R*.9}px) rotateY(${-d}deg) translateZ(${-R}px)`;c.style.visibility=Math.abs(d)>100?'hidden':'visible';c.tabIndex=Math.abs(d)>70?-1:0})}
+const vp=$('#vp');
+vp.onpointerdown=e=>{drag=e.clientX;moved=0};
+addEventListener('pointermove',e=>{if(drag===null)return;const dx=e.clientX-drag;drag=e.clientX;moved+=Math.abs(dx);angle+=dx*.25;idle=performance.now();paint()});
+addEventListener('pointerup',()=>drag=null);addEventListener('pointercancel',()=>drag=null);
+vp.addEventListener('click',e=>{if(moved>8)e.preventDefault()},true);
+const turn=d=>{angle+=d*step;idle=performance.now();paint()};$('#prev').onclick=()=>turn(1);$('#next').onclick=()=>turn(-1);
+addEventListener('resize',paint);paint();
+
+const L=[["Instagram",ME.instagram&&'https://instagram.com/'+ME.instagram],["WhatsApp",ME.whatsapp&&'https://wa.me/'+ME.whatsapp],["Email",ME.email&&'mailto:'+ME.email]];
+L.filter(x=>x[1]).forEach(([n,u])=>{const a=el(u?'a':'span','btn');a.textContent=n;if(u){a.href=u;a.target='_blank';a.rel='noopener';if(n==='Email')a.textContent=ME.email}else a.title='Abhi link nahi joda gaya';$('#links').append(a)});
+
+/* enquiry form */
+const box=$('#box'),form=$('#enq'),after=$('#after');
+const player=$('#player'),reel=$('#reel');
+cards.forEach((c,i)=>c.addEventListener('click',e=>{e.preventDefault();if(moved>8)return;reel.src=ME.work[i][1];player.showModal();reel.play().catch(()=>{})}));
+$('#stop').onclick=()=>player.close();
+player.addEventListener('close',()=>{reel.pause();reel.removeAttribute('src');reel.load()});
+player.onclick=e=>{if(e.target===player)player.close()};
+$('#ask').onclick=()=>{form.hidden=false;after.textContent='';box.showModal()};
+$('#shut').onclick=()=>box.close();
+form.onsubmit=async ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(form));if(d._honey)return;
+ $('#go').disabled=true;$('#go').textContent='Sending…';after.textContent='';
+ try{const r=await fetch('https://formsubmit.co/ajax/'+ME.email,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,_subject:'New enquiry from '+d.name})});
+  const j=await r.json();if(!r.ok||String(j.success)!=='true')throw 0;
+  form.reset();form.hidden=true;after.textContent='Enquiry sent. I will reply soon.'}
+ catch(_){const subject='Video editing enquiry from '+d.name,text=d.message+'\n\nName: '+d.name+'\nContact: '+d.contact,q=encodeURIComponent;
+  after.textContent='Not sent yet. Send it from your own email, or copy it and send it to '+ME.email+'.';
+  const g=el('a','btn');g.textContent='Open in Gmail';g.target='_blank';g.rel='noopener';g.href=`https://mail.google.com/mail/?view=cm&fs=1&to=${q(ME.email)}&su=${q(subject)}&body=${q(text)}`;
+  const c=el('button','btn');c.type='button';c.textContent='Copy message';c.onclick=()=>navigator.clipboard.writeText(text).then(()=>c.textContent='Copied').catch(()=>{after.append(el('br'),text)});
+  after.append(el('br'),g,c)}
+ $('#go').disabled=false;$('#go').textContent='Send enquiry'};
+
+/* red light ribbon + sparks */
+const cv=$('#ribbon'),cx=cv.getContext('2d');let W,H,last=0,reach=still?1:0;
+const sparks=Array.from({length:80},()=>[Math.random(),Math.random(),Math.random()]);
+function size(){const r=Math.min(devicePixelRatio,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)}
+addEventListener('resize',()=>{size();draw(last)});size();
+function draw(t){last=t;cx.clearRect(0,0,W,H);const T=t/1400;
+ const pt=u=>[W*(u*1.3-.15)+Math.sin(u*9+T)*W*.07,H*(.62+Math.sin(u*7-T*1.3)*.13+Math.cos(u*13+T)*.05)];
+ cx.lineCap='round';[[14,'#e5092022'],[6,'#ff1c3466'],[2,'#ffd0d4']].forEach(([w,c])=>{cx.beginPath();for(let i=0;i<=120*reach;i++)cx.lineTo(...pt(i/120));cx.lineWidth=w;cx.strokeStyle=c;cx.shadowColor='#ff1c34';cx.shadowBlur=18;cx.stroke()});
+ cx.shadowBlur=6;cx.fillStyle='#ffb3ba';sparks.forEach(([x,y,s])=>{cx.globalAlpha=.25+s*.6;cx.beginPath();cx.arc(x*W,((y-T*.03*(s+.3))%1+1)%1*H,s*1.8,0,7);cx.fill()});cx.globalAlpha=1}
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('nav ul a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -45%'});
+document.querySelectorAll('section').forEach(s=>spy.observe(s));
+draw(0);
+
+/* ===== scroll animation ===== */
+const clamp=v=>Math.min(1,Math.max(0,v)),ease=v=>1-Math.pow(1-clamp(v),3);
+const set=(n,t,o)=>{n.style.transform=t;if(o!==undefined)n.style.opacity=o};
+const tiles=[...document.querySelectorAll('.tile')];
+const run={
+ home(p){set($('#hMan'),`translateY(${p*14}%) scale(${1+p*.7})`);set($('#hName'),`translateY(${-p*12}%) scale(${1+p*.8})`,1-p*1.2);
+  set($('#hBits'),`scale(${1+p*.25})`,1-p*2.5);$('#hint').style.opacity=1-p*8},
+ skills(p,e){const t=ease(e);set($('#skills h2'),`translateY(${(1-t)*60}px) scale(${1.4-.4*t})`,t);
+  set($('#sMan'),`translateX(-50%) translateY(${(1-t)*40}%) scale(${1.35-.35*ease(p*2)})`);
+  const cxm=innerWidth/2,cym=innerHeight*.6;
+  tiles.forEach((n,i)=>{const k=ease((p-i*.045)/.3+e*.08);
+   set(n,`translate(${(cxm-n.offsetLeft-n.offsetWidth/2)*(1-k)}px,${(cym-n.offsetTop-n.offsetHeight/2)*(1-k)}px) rotate(${(1-k)*200}deg) scale(${.2+.8*k})`,k)});
+  reach=clamp(e*.25+p*1.5)},
+ story(p,e){$('#arc').style.strokeDashoffset=1-clamp(e*.5+p*3);deck(clamp(p/.87)*(ME.story.length-1));
+  set($('#tStage'),`translateX(-50%) translateY(${(1-ease(e))*100}px) scale(${.8+.25*p})`);
+  $('#tStage').querySelectorAll('i').forEach((n,i)=>n.style.transform=`scale(${ease(e*1.3-i*.15)})`)},
+ work(p,e){const t=ease(e);spinS=(1-t)*-120-p*360;paint();set($('#vp'),`scale(${.35+.65*t})`,t);
+  set($('#wStage'),`translateX(-50%) translateY(${(1-t)*90}px)`)},
+ contact(p,e){const k=ease(e*.6+p*.9),x=(1-k)*100;
+  $('#wipe').style.clipPath=innerWidth>innerHeight?`polygon(${27+x}% 0,100% 0,100% 100%,${19+x}% 100%)`:`polygon(0 ${58+x*.6}%,100% ${46+x*.6}%,100% 100%,0 100%)`;
+  set($('#car'),`translateX(${(1-ease(e))*-60}%) scale(${1.15-.15*k})`,ease(e*1.6));
+  set($('#say'),`translateY(${(1-ease(p*2.2+e*.2))*90}px)`,clamp(p*2.5+e*.25))}
+};
+const scenes=[...document.querySelectorAll('.scene')].map(n=>({n,p:-1,e:-1,veil:n.querySelector('.veil')}));
+let prev=0;
+function frame(now){const k=1-Math.pow(.001,Math.min(now-prev,60)/450);prev=now;
+ scenes.forEach(s=>{const r=s.n.getBoundingClientRect(),vh=innerHeight;
+  const tp=clamp(-r.top/Math.max(1,r.height-vh)),te=clamp(1-r.top/vh);
+  const first=s.p<0;if(first){s.p=tp;s.e=te}
+  const moving=first||Math.abs(tp-s.p)+Math.abs(te-s.e)>.0004;
+  s.p+=(tp-s.p)*k;s.e+=(te-s.e)*k;
+  if(r.bottom<0||r.top>vh){s.p=tp;s.e=te;return}
+  if(moving||s.dirty){run[s.n.id](s.p,s.e);if(s.veil)s.veil.style.opacity=clamp((s.p-.9)/.1);s.dirty=false}
+  if(s.n.id==='skills')draw(now);
+  if(s.n.id==='work'&&drag===null&&now-idle>3000){angle+=.05;paint()}
+ });
+ requestAnimationFrame(frame)}
+addEventListener('resize',()=>scenes.forEach(s=>s.dirty=true));
+if(still){deck(ME.story.length-1)}else requestAnimationFrame(frame);
+/* menu lands where each scene is fully revealed */
+const REST={home:0,skills:.62,story:.02,work:.3,contact:.85};
+document.querySelectorAll('nav a').forEach(a=>a.onclick=ev=>{if(still)return;ev.preventDefault();const id=a.hash.slice(1);goP(id,REST[id])});
+</script>
+</body>
 </html>
